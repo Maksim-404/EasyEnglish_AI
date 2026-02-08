@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация - Easy English{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="auth-container">
+        <div class="auth-form-container">
+            <h1>Регистрация</h1>
+            
+            <form method="POST" action="/register" class="auth-form">
+                <div class="form-group">
+                    <label for="username" class="form-label">Имя пользователя:</label>
+                    <input type="text" id="username" name="username" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email:</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">Пароль:</label>
+                    <input type="password" id="password" name="password" class="form-control" required>
+                    <button type="button" class="password-toggle">👁️</button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password_confirm" class="form-label">Подтвердите пароль:</label>
+                    <input type="password" id="password_confirm" name="password_confirm" class="form-control" required>
+                    <button type="button" class="password-toggle">👁️</button>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Зарегистрироваться</button>
+            </form>
+            
+            <div class="form-footer">
+                <p>Уже есть аккаунт? <a href="/login">Войти</a></p>
+                <p><a href="/">← На главную</a></p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,299 @@
+/* ===== СТИЛИ СТРАНИЦЫ ПОДПИСОК ===== */
+
+/* Хедер страницы */
+.pricing-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.pricing-header p {
+    font-size: 1.2rem;
+    color: #666;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Сетка подписок */
+.subscription-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+}
+
+.subscription-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2.5rem 2rem;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.subscription-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* Бейджи популярных */
+.popular-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #ff9800;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    font-weight: bold;
+    border-radius: 0 0 0 10px;
+}
+
+/* Цены на странице подписок */
+.pricing-price {
+    font-size: 2.5rem;
+    color: #1a237e;
+    font-weight: bold;
+    margin: 1.5rem 0;
+}
+
+.pricing-period {
+    color: #666;
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+/* Списки фич на странице подписок */
+.pricing-features {
+    list-style: none;
+    margin: 2rem 0;
+}
+
+.pricing-features li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+}
+
+.pricing-features li:before {
+    content: "✓";
+    color: #4caf50;
+    font-weight: bold;
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
+.pricing-features li.disabled {
+    color: #bbb;
+}
+
+.pricing-features li.disabled:before {
+    content: "✗";
+    color: #f44336;
+}
+
+/* Сравнение тарифов */
+.comparison-table {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    margin: 3rem 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #f5f5f5;
+    font-weight: 600;
+}
+
+/* FAQ */
+.faq {
+    margin: 4rem 0;
+}
+
+.faq-item {
+    background: white;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+
+.discount-banner {
+    background: linear-gradient(135deg, #ff6b6b, #ff4757, #ff3838);
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    margin: 2rem 0;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3); }
+    50% { box-shadow: 0 10px 40px rgba(255, 107, 107, 0.5); }
+    100% { box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3); }
+}
+
+.discount-timer h2 {
+    color: white;
+    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+}
+
+.discount-timer h2::after {
+    display: none;
+}
+
+.discount-timer p {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1.5rem;
+}
+
+/* Таймер */
+.timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.time-block {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 1rem;
+    border-radius: 10px;
+    min-width: 80px;
+    text-align: center;
+}
+
+.time-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    display: block;
+    color: white;
+    font-family: 'Courier New', monospace;
+}
+
+.time-label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.time-separator {
+    font-size: 2rem;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.discount-note {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-style: italic;
+}
+
+.timer-expired {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+}
+
+.timer-expired p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+/* Цены со скидкой */
+.price-container {
+    position: relative;
+    margin: 1.5rem 0;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+
+/* Маркетинговый блок */
+.marketing-block {
+    background: linear-gradient(135deg, #4ecdc4, #44a08d);
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    margin: 3rem 0;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.marketing-icon {
+    font-size: 3rem;
+    flex-shrink: 0;
+}
+
+.marketing-content h3 {
+    color: white;
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.marketing-content h3::after {
+    display: none;
+}
+
+.marketing-content p {
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+}
+
+/* Счетчик покупателей */
+.buyer-counter {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin: 2rem 0;
+    text-align: center;
+    border: 2px dashed #ddd;
+}
+
+.buyer-counter p {
+    margin: 0.5rem 0;
+    color: #666;
+}
+
+.buyer-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ff4757;
+    display: inline-block;
+    animation: countUp 2s ease-out;
+}
+
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

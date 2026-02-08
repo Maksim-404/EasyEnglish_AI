@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет - Easy English{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="dashboard-hero">
+        <div class="dashboard-welcome">
+            <div class="user-info">
+                <div class="user-avatar">
+                    {{ username[0]|upper }}
+                </div>
+                <div class="user-details">
+                    <h1>Добро пожаловать, {{ username }}!</h1>
+                    <p>Твой персональный кабинет</p>
+                </div>
+            </div>
+            
+            <div class="stats-summary">
+                <div class="stat-item">
+                    <span class="stat-value">0</span>
+                    <span class="stat-label">Выучено слов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">0</span>
+                    <span class="stat-label">Пройдено уроков</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">0</span>
+                    <span class="stat-label">Дней подряд</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="dashboard-content">
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2>Моя подписка</h2>
+                </div>
+                
+                <div class="subscription-status">
+                    <span class="status-badge free">Бесплатная</span>
+                    <p>Доступ к базовым материалам</p>
+                </div>
+                
+                <ul class="subscription-features">
+                    <li>3 бесплатных урока в неделю</li>
+                    <li>Базовый словарь (500 слов)</li>
+                    <li>Доступ к сообществу</li>
+                </ul>
+                
+                <a href="/pricing" class="btn btn-primary">Выбрать подписку</a>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2>Задачи на сегодня</h2>
+                    <div class="card-actions">
+                        <button class="card-action">+</button>
+                    </div>
+                </div>
+                
+                <div class="tasks-list">
+                    <div class="task-item">
+                        <div class="task-checkbox"></div>
+                        <div class="task-content">
+                            <div class="task-title">Просмотреть 5 новых слов</div>
+                            <div class="task-meta">15 минут</div>
+                        </div>
+                        <span class="task-priority priority-low">Низкая</span>
+                    </div>
+                    
+                    <div class="task-item">
+                        <div class="task-checkbox"></div>
+                        <div class="task-content">
+                            <div class="task-title">Пройди тест уровня</div>
+                            <div class="task-meta">30 минут</div>
+                        </div>
+                        <span class="task-priority priority-medium">Средняя</span>
+                    </div>
+                    
+                    <div class="task-item">
+                        <div class="task-checkbox"></div>
+                        <div class="task-content">
+                            <div class="task-title">Посмотреть видео-урок</div>
+                            <div class="task-meta">45 минут</div>
+                        </div>
+                        <span class="task-priority priority-high">Высокая</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2>Прогресс обучения</h2>
+                </div>
+                
+                <div class="progress-section">
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <span class="progress-label">Общий прогресс</span>
+                            <span class="progress-value">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <span class="progress-label">Словарный запас</span>
+                            <span class="progress-value">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <span class="progress-label">Грамматика</span>
+                            <span class="progress-value">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2>Рекомендуемые уроки</h2>
+                </div>
+                
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-image"></div>
+                        <div class="lesson-content">
+                            <div class="lesson-title">Алфавит и произношение</div>
+                            <div class="lesson-meta">Для начинающих</div>
+                            <button class="btn btn-secondary">Начать</button>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-card">
+                        <div class="lesson-image"></div>
+                        <div class="lesson-content">
+                            <div class="lesson-title">Основные фразы</div>
+                            <div class="lesson-meta">Для начинающих</div>
+                            <button class="btn btn-secondary">Начать</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="/" class="btn btn-secondary">← На главную</a>
+        </div>
+    </div>
+{% endblock %}

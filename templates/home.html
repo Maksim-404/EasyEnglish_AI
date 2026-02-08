@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Easy English{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>Easy English - учи английский легко</h1>
+        <p class="hero-subtitle">Выбери подписку и начни учить английский с персональным подходом!</p>
+        
+        <div class="hero-buttons">
+            <a href="/pricing" class="btn btn-primary">Выбрать подписку</a>
+            <a href="/register" class="btn btn-secondary">Начать бесплатно</a>
+        </div>
+    </section>
+    
+{% endblock %}

@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Подписки - Easy English{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pricing.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="pricing-hero">
+        <h1>Выбери свою подписку</h1>
+        <h2>Все подписки включают полный доступ к мобильному приложению и онлайн-платформе</h2>
+    </div>
+    
+    <!-- Таймер скидки -->
+    <div class="discount-banner">
+        <div class="discount-timer">
+            <h2>🔥 СКИДКА ТОЛЬКО СЕЙЧАС!</h2>
+            <p>Успей купить подписку по специальной цене. Предложение закончится через:</p>
+            
+            {% if discount_active %}
+            <div class="timer">
+                <div class="time-block">
+                    <span class="time-number">{{ hours_left }}</span>
+                    <span class="time-label">Часов</span>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-block">
+                    <span class="time-number">{{ minutes_left }}</span>
+                    <span class="time-label">Минут</span>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-block">
+                    <span class="time-number">{{ seconds_left }}</span>
+                    <span class="time-label">Секунд</span>
+                </div>
+            </div>
+            {% else %}
+            <div class="timer-expired">
+                <p>⏰ Время скидки истекло!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Подписки -->
+    <div class="subscription-grid">
+        {% for sub in subscriptions %}
+        <div class="subscription-card {% if sub.name == 'Про' %}popular{% endif %}">
+            {% if sub.name == 'Про' %}
+            <div class="popular-badge">ПОПУЛЯРНЫЙ</div>
+            {% endif %}
+            
+            <h2>{{ sub.name }}</h2>
+            
+            {% if discount_active %}
+            <div class="price-container">
+                <div class="original-price">
+                    {{ original_prices[sub.name] }} ₽
+                </div>
+                <p class="pricing-price">
+                    {{ discount_prices[sub.name] }} ₽
+                    <span class="pricing-period">/{{ sub.period }}</span>
+                </p>
+            </div>
+            {% else %}
+            <p class="pricing-price">
+                {{ original_prices[sub.name] }} ₽
+                <span class="pricing-period">/{{ sub.period }}</span>
+            </p>
+            {% endif %}
+            
+            <ul class="pricing-features">
+                {% if sub.name == 'Стандарт' %}
+                <li>30 интерактивных уроков</li>
+                <li>Базовый словарь (1 000 слов)</li>
+                <li>Чат с учителем</li>
+                <li class="disabled">Личный куратор</li>
+                {% elif sub.name == 'Про' %}
+                <li>60 интерактивных уроков</li>
+                <li>Продвинутый словарь (5 000 слов)</li>
+                <li>Чат с учителем 24/7</li>
+                <li class="disabled">Личный куратор</li>
+                {% else %}
+                <li>Неограниченные уроки</li>
+                <li>Полный словарь (10 000+ слов)</li>
+                <li>Чат с учителем 24/7</li>
+                <li>Личный куратор</li>
+                {% endif %}
+            </ul>
+            
+            <button class="btn btn-primary" style="width: 100%;">
+                {% if discount_active %}
+                🚀 Купить со скидкой
+                {% else %}
+                Купить {{ sub.name }}
+                {% endif %}
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Таблица сравнения -->
+    <div class="comparison-table">
+        <h2>Сравнение тарифов</h2>
+        <table>
+            <tr>
+                <th>Функция</th>
+                <th>Стандарт</th>
+                <th>Про</th>
+                <th>Премиум</th>
+            </tr>
+            <tr>
+                <td>Уроки в месяц</td>
+                <td>30</td>
+                <td>Неограниченно</td>
+                <td>Неограниченно</td>
+            </tr>
+            <tr>
+                <td>Проверка заданий</td>
+                <td>✓</td>
+                <td>✓</td>
+                <td>✓</td>
+            </tr>
+            <tr>
+                <td>Разговорные клубы</td>
+                <td>✗</td>
+                <td>✓</td>
+                <td>✓</td>
+            </tr>
+            <tr>
+                <td>Личный куратор</td>
+                <td>✗</td>
+                <td>✗</td>
+                <td>✓</td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- Маркетинговые блоки -->
+    <div class="marketing-block">
+        <div class="marketing-icon">🎁</div>
+        <div class="marketing-content">
+            <h3>Бонус при покупке сегодня!</h3>
+            <p>При оформлении премиум подписки получи доступ к курсу "Английский для путешествий" в подарок!</p>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+{% endblock %}

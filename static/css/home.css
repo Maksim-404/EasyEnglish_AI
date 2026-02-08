@@ -1,0 +1,96 @@
+/* ===== СТИЛИ ГЛАВНОЙ СТРАНИЦЫ ===== */
+
+/* Герой-секция */
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    border-radius: 15px;
+    margin-bottom: 3rem;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #1a237e;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    color: #455a64;
+}
+
+/* Преимущества */
+.benefits {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.benefit-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    flex: 1;
+    min-width: 250px;
+    max-width: 300px;
+}
+
+.benefit-icon {
+    font-size: 3rem;
+    color: #1a237e;
+    margin-bottom: 1rem;
+}
+
+/* Подписки на главной */
+.home-subscriptions {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.home-subscription-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    width: 250px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    text-align: center;
+    border-top: 4px solid;
+}
+
+.home-subscription-card.standard {
+    border-top-color: #4caf50;
+}
+
+.home-subscription-card.pro {
+    border-top-color: #2196f3;
+}
+
+.home-subscription-card.premium {
+    border-top-color: #ff9800;
+}
+
+.home-price {
+    font-size: 1.8rem;
+    color: #1a237e;
+    font-weight: bold;
+    margin: 1rem 0;
+}
+
+/* CTA секция */
+.cta-section {
+    text-align: center;
+    margin: 4rem 0;
+    padding: 3rem;
+    background: #e8f5e9;
+    border-radius: 15px;
+}
